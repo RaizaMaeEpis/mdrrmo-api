@@ -10,7 +10,7 @@ declare(strict_types=1);
 */
 
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: https://mdrrmo-emergency-uyf0.hatchable.site');
+header('Access-Control-Allow-Origin: https://mdrrmo-constituents-q8h5.hatchable.site');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization');
 header('Access-Control-Max-Age: 86400');
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 try {
    // db_connection.php is in the repository's src directory.
-   require_once _DIR_ . '/../../../src/db_connection.php';
+   require_once dirname(__DIR__, 3) . '/src/db_connection.php';
 
    if (!function_exists('getDatabaseConnection')) {
        throw new RuntimeException(
