@@ -48,13 +48,25 @@ try {
        );
    }
 
-   // The existing frontend submits FormData.
-   $emergencyType = trim((string)($_POST['emergency_type'] ?? ''));
-   $description = trim((string)($_POST['description'] ?? ''));
-   $personsRaw = $_POST['persons_affected'] ?? null;
-   $latitudeRaw = $_POST['latitude'] ?? null;
-   $longitudeRaw = $_POST['longitude'] ?? null;
-   $accuracyRaw = $_POST['gps_accuracy'] ?? null;
+  // Read JSON sent by the Hatchable frontend.
+$body = json_decode(
+    file_get_contents('php://input'),
+    true
+);
+
+if (!is_array($body)) {
+    respond(400, [
+        'success' => false,
+        'message' => 'Invalid JSON request.'
+    ]);
+}
+
+$emergencyType = trim((string)($body['emergency_type'] ?? ''));
+$description = trim((string)($body['description'] ?? ''));
+$personsRaw = $body['persons_affected'] ?? null;
+$latitudeRaw = $body['latitude'] ?? null;
+$longitudeRaw = $body['longitude'] ?? null;
+$accuracyRaw = $body['gps_accuracy_m'] ?? null;
 
    $allowedTypes = [
        'Flood',
