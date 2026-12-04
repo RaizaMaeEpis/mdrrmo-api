@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     exit;
 }
 
-require_once __DIR__ . '/../../../src/database.php';
+require_once __DIR__ . '/../../../src/db_connection.php';
 
 try {
     if (!isset($_GET['id']) || !ctype_digit((string) $_GET['id'])) {
